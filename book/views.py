@@ -1,4 +1,7 @@
+from rest_framework import status
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.response import Response
+from rest_framework.viewsets import ModelViewSet
 
 from .models import Book
 from .serializers import BookSerializer
@@ -10,6 +13,11 @@ class BookListView(ListCreateAPIView):
 
 
 class BookDetailView(RetrieveUpdateDestroyAPIView):
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer
+    lookup_field = 'pk'
+
+class BookView(ModelViewSet):
     queryset = Book.objects.all()
     serializer_class = BookSerializer
     lookup_field = 'pk'
